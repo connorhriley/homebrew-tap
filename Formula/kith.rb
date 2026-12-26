@@ -1,15 +1,42 @@
 class Kith < Formula
-  desc "Local coordination for running parallel coding agents at scale"
+  desc "Local coordination daemon and CLI for parallel coding agents"
   homepage "https://github.com/connorhriley/kith"
-  url "https://registry.npmjs.org/kith-coord/-/kith-coord-0.3.0.tgz"
-  sha256 "67111f32cf6f2d1723432a6ffc6c9d746219cc195f64d67d22d89d2e1fc2d802"
+  version "0.5.0"
   license "MIT"
 
-  depends_on "node"
+  on_macos do
+    if Hardware::CPU.arm?
+      url "https://github.com/connorhriley/kith/releases/download/v#{version}/kith-darwin-arm64", using: :nounzip
+      sha256 "110dc993ed3276ed03558562a3b84cdef6335c05c9317933d8c0cb5b2b21bacd"
+    else
+      url "https://github.com/connorhriley/kith/releases/download/v#{version}/kith-darwin-amd64", using: :nounzip
+      sha256 "11425700ae1c5999f0e48b35ce8363bc30456a624da870ff3820864ae1bcf2b9"
+    end
+
+    resource "menubar" do
+      url "https://github.com/connorhriley/kith/releases/download/v0.5.0/kith-menubar", using: :nounzip
+      sha256 "8461c430bba05c076e08ccbede1262d9b735765b002a4b12fb7547720d72f809"
+    end
+  end
+
+  on_linux do
+    if Hardware::CPU.arm?
+      url "https://github.com/connorhriley/kith/releases/download/v#{version}/kith-linux-arm64", using: :nounzip
+      sha256 "b5c9a86006dda213e7e117bbc0b548c1e8a9169244c7becc93297a4643aaea51"
+    else
+      url "https://github.com/connorhriley/kith/releases/download/v#{version}/kith-linux-amd64", using: :nounzip
+      sha256 "6db1d7b30bdc41d33aa46aaebd234c3d7744cb85fd3a352d06b83503dd604281"
+    end
+  end
 
   def install
-    system "npm", "install", *std_npm_args
-    bin.install_symlink libexec.glob("bin/*")
+    binary = Dir["kith-*"].first || "kith"
+    bin.install binary => "kith"
+    if OS.mac?
+      resource("menubar").stage do
+        bin.install "kith-menubar"
+      end
+    end
   end
 
   def caveats
@@ -24,6 +51,6 @@ class Kith < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/kith --version")
+    assert_match version.to_s, shell_output("#{bin}/kith version")
   end
 end
