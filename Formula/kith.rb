@@ -1,33 +1,31 @@
-# Reference Homebrew formula for connorhriley/homebrew-tap (Formula/kith.rb).
-# Update version and sha256 values from SHA256SUMS.txt on each GitHub Release.
 class Kith < Formula
   desc "Local coordination daemon and CLI for parallel coding agents"
   homepage "https://github.com/connorhriley/kith"
-  version "0.5.0"
+  version "0.5.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/connorhriley/kith/releases/download/v#{version}/kith-darwin-arm64"
-      sha256 "110dc993ed3276ed03558562a3b84cdef6335c05c9317933d8c0cb5b2b21bacd"
+      url "https://github.com/connorhriley/kith/releases/download/v0.5.1/kith-darwin-arm64", using: :nounzip
+      sha256 "db071276a1b65578173317646740bfb16e152b25b17bcfc4e7887c315de3cd80"
     else
-      url "https://github.com/connorhriley/kith/releases/download/v#{version}/kith-darwin-amd64"
-      sha256 "11425700ae1c5999f0e48b35ce8363bc30456a624da870ff3820864ae1bcf2b9"
+      url "https://github.com/connorhriley/kith/releases/download/v0.5.1/kith-darwin-amd64", using: :nounzip
+      sha256 "2930b2fa2ac4f530389c6a2474399f78b5f1c918b92113b2253e48cfaadb885d"
     end
 
     resource "menubar" do
-      url "https://github.com/connorhriley/kith/releases/download/v0.5.0/kith-menubar"
-      sha256 "8461c430bba05c076e08ccbede1262d9b735765b002a4b12fb7547720d72f809"
+      url "https://github.com/connorhriley/kith/releases/download/v0.5.1/kith-menubar", using: :nounzip
+      sha256 "84e22c920444f64f6e16da16aff65da44dbc0b35da83c674e71d6a7e2afab194"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/connorhriley/kith/releases/download/v#{version}/kith-linux-arm64"
-      sha256 "b5c9a86006dda213e7e117bbc0b548c1e8a9169244c7becc93297a4643aaea51"
+      url "https://github.com/connorhriley/kith/releases/download/v0.5.1/kith-linux-arm64", using: :nounzip
+      sha256 "871c9b8bbba2a4a505ce27caf468e16344786697d8ebdc2f45b13c75770b2b7f"
     else
-      url "https://github.com/connorhriley/kith/releases/download/v#{version}/kith-linux-amd64"
-      sha256 "6db1d7b30bdc41d33aa46aaebd234c3d7744cb85fd3a352d06b83503dd604281"
+      url "https://github.com/connorhriley/kith/releases/download/v0.5.1/kith-linux-amd64", using: :nounzip
+      sha256 "c41a00205cc38c26c0cc54922773203e4a7f39f06f23d8fbac8cb5899f8abc8e"
     end
   end
 
@@ -39,6 +37,12 @@ class Kith < Formula
         bin.install "kith-menubar"
       end
     end
+  end
+
+  def caveats
+    <<~EOS
+      Run `kith install` to wire up detected MCP clients, hooks, the local daemon, and the macOS menu bar app.
+    EOS
   end
 
   test do
