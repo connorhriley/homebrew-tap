@@ -1,31 +1,31 @@
 class Kith < Formula
   desc "Local coordination daemon and CLI for parallel coding agents"
   homepage "https://github.com/connorhriley/kith"
-  version "0.5.2"
+  version "0.5.3"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/connorhriley/kith/releases/download/v0.5.2/kith-darwin-arm64", using: :nounzip
-      sha256 "c28ae0ccacd065996a7445e67db5463c1e10fbafb82de86c8f6f7ae8fd092bf8"
+      url "https://github.com/connorhriley/kith/releases/download/v0.5.3/kith-darwin-arm64", using: :nounzip
+      sha256 "cafb2c67fec89df6a421f420733400e1ca5b77701f2597c1ae8b77de14e2f91b"
     else
-      url "https://github.com/connorhriley/kith/releases/download/v0.5.2/kith-darwin-amd64", using: :nounzip
-      sha256 "b35a2834a8dbe5f37c1eae1138a364d687c7c2964a928c5a6d0b3c9f59c19fbc"
+      url "https://github.com/connorhriley/kith/releases/download/v0.5.3/kith-darwin-amd64", using: :nounzip
+      sha256 "7ae4f90aae8326f8527b2aca6e3156019c7f8ac1112230713f32ae5e7b2c87e7"
     end
 
     resource "menubar" do
-      url "https://github.com/connorhriley/kith/releases/download/v0.5.2/kith-menubar", using: :nounzip
-      sha256 "84e22c920444f64f6e16da16aff65da44dbc0b35da83c674e71d6a7e2afab194"
+      url "https://github.com/connorhriley/kith/releases/download/v0.5.3/kith-menubar", using: :nounzip
+      sha256 "905727e2e4b536e1562e3a2ca85f1d7e4ec91eee8dfb00654d54b28b3b2f5659"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/connorhriley/kith/releases/download/v0.5.2/kith-linux-arm64", using: :nounzip
-      sha256 "429d75e113eb42a33f7eb3f4cddd990ea699cce2ff8ebb7ba5e29df552a3c07b"
+      url "https://github.com/connorhriley/kith/releases/download/v0.5.3/kith-linux-arm64", using: :nounzip
+      sha256 "63ea3db536ea998a226c79fb034b54246cecc9891e2ddf986c9e0aa4b7b7c3ad"
     else
-      url "https://github.com/connorhriley/kith/releases/download/v0.5.2/kith-linux-amd64", using: :nounzip
-      sha256 "538d9adb17eec05358768112f35886aeeb22f957292020485c1302288631f725"
+      url "https://github.com/connorhriley/kith/releases/download/v0.5.3/kith-linux-amd64", using: :nounzip
+      sha256 "561f75b67b6a97dcb41629e53e318c26dfe65b2d961c581082603bb8c657d687"
     end
   end
 
