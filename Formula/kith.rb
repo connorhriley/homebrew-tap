@@ -1,46 +1,46 @@
 class Kith < Formula
   desc "Local coordination daemon and CLI for parallel coding agents"
   homepage "https://github.com/connorhriley/kith"
-  version "0.6.0"
+  version "0.6.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/connorhriley/kith/releases/download/v0.6.0/kith-darwin-arm64", using: :nounzip
-      sha256 "1f263576406fdb01857c768ce8b48fdb3597975aac9d1ece1a5b1a096de9053f"
+      url "https://github.com/connorhriley/kith/releases/download/v0.6.1/kith-darwin-arm64", using: :nounzip
+      sha256 "4121b173cf0f0c327f41805270ca7c8ada11a9ff1b362a2f6f8f70aa9801e5b1"
       resource "fleet" do
-        url "https://github.com/connorhriley/kith/releases/download/v0.6.0/kith-fleet-darwin-arm64", using: :nounzip
-        sha256 "7ce544885e3ea9a28ca0238fc0efb2595e40c5cc45581972ffcb4145991b0017"
+        url "https://github.com/connorhriley/kith/releases/download/v0.6.1/kith-fleet-darwin-arm64", using: :nounzip
+        sha256 "217f7c6506bdbde9f02f5422dd785ae2eac78c029680222b2dc5eb7909f600fb"
       end
     else
-      url "https://github.com/connorhriley/kith/releases/download/v0.6.0/kith-darwin-amd64", using: :nounzip
-      sha256 "de6e45432d0da7a728be002fd34f7abd097f5030c452db2d22891deb6409f17f"
+      url "https://github.com/connorhriley/kith/releases/download/v0.6.1/kith-darwin-amd64", using: :nounzip
+      sha256 "ac37513f59a5ebfe9ca0c1fcdb6fe3a6f42376c5a678555276380ce06439a226"
       resource "fleet" do
-        url "https://github.com/connorhriley/kith/releases/download/v0.6.0/kith-fleet-darwin-amd64", using: :nounzip
-        sha256 "98c31b4e8a0e559108f79caec57550286277336034fafe7bee20d1d523b77c2f"
+        url "https://github.com/connorhriley/kith/releases/download/v0.6.1/kith-fleet-darwin-amd64", using: :nounzip
+        sha256 "86ad428e075c7c7256031cf91f32a86a39a4a2f7ab9f2535827ffce14c546f6c"
       end
     end
 
     resource "menubar" do
-      url "https://github.com/connorhriley/kith/releases/download/v0.6.0/kith-menubar", using: :nounzip
+      url "https://github.com/connorhriley/kith/releases/download/v0.6.1/kith-menubar", using: :nounzip
       sha256 "697d2a22be8e62ca4fb1ca7dec16f74fb638f2e0da46ba0eedcf768726359cf1"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/connorhriley/kith/releases/download/v0.6.0/kith-linux-arm64", using: :nounzip
-      sha256 "5f60aa9fda9e0c612c2b533ca8fae193f7d10b2372d2392cb939c2c11fd52dfe"
+      url "https://github.com/connorhriley/kith/releases/download/v0.6.1/kith-linux-arm64", using: :nounzip
+      sha256 "8f261cedc31cb6b608f379871c86092d4a14e9ff38368c5c07a33e141ac0d271"
       resource "fleet" do
-        url "https://github.com/connorhriley/kith/releases/download/v0.6.0/kith-fleet-linux-arm64", using: :nounzip
-        sha256 "211873e9b8a94631d0b54e77bc38622d5488c4e7e751e935e4658c610606355f"
+        url "https://github.com/connorhriley/kith/releases/download/v0.6.1/kith-fleet-linux-arm64", using: :nounzip
+        sha256 "9b9df9f7ad237e6a60d2e528b59b5584a9d946f1845fd8805a6346950fe25171"
       end
     else
-      url "https://github.com/connorhriley/kith/releases/download/v0.6.0/kith-linux-amd64", using: :nounzip
-      sha256 "0a9172de56000f9baf0122e2c67531938f9469260d6ff6bfe91d76c77be5b2aa"
+      url "https://github.com/connorhriley/kith/releases/download/v0.6.1/kith-linux-amd64", using: :nounzip
+      sha256 "102c1c66da150ab535c76a421bd1245b7be70c5a638fe32b47704efc99372c3d"
       resource "fleet" do
-        url "https://github.com/connorhriley/kith/releases/download/v0.6.0/kith-fleet-linux-amd64", using: :nounzip
-        sha256 "d15f6069bd95b9ced07a53949c285a6e20c89e1cccc5b9c0790188b108361c81"
+        url "https://github.com/connorhriley/kith/releases/download/v0.6.1/kith-fleet-linux-amd64", using: :nounzip
+        sha256 "92c2aa428d83e0d2e3b98fc680e374f479450259aba0303bb780ac4e7a4f28e8"
       end
     end
   end
